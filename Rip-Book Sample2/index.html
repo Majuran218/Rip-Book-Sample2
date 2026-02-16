@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memorial Book</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">In Memory</a>
+            <div class="nav-links">
+                <a href="#birthday-memorial"><i class="fas fa-birthday-cake"></i> Birthday Memorial</a>
+                <a href="#global-tribute"><i class="fas fa-globe-americas"></i> Global Tribute</a>
+                <a href="#create-memorial" class="btn-create"><i class="fas fa-plus-circle"></i> Create Memorial</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section 1: Birthday Memorial -->
+        <section id="birthday-memorial" class="section">
+            <h2><i class="fas fa-birthday-cake"></i> Birthday Memorials</h2>
+            <p class="section-subtitle">Celebrating the lives and birthdays of loved ones who are remembered.</p>
+            <div id="birthday-memorials-container" class="memorials-grid">
+                <!-- Dynamic content will be loaded here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Section 2: RIP All Country Peoples (Global Tribute) -->
+        <section id="global-tribute" class="section dark-section">
+            <h2><i class="fas fa-globe-americas"></i> Global Tribute</h2>
+            <p class="section-subtitle">Honoring and remembering souls from all nations.</p>
+            <div class="controls">
+                <select id="country-filter">
+                    <option value="">Filter by Country</option>
+                    <!-- Options will be populated by JS -->
+                </select>
+                <input type="text" id="search-tribute" placeholder="Search by name...">
+            </div>
+            <div id="global-tributes-container" class="memorials-grid">
+                <!-- Dynamic content will be loaded here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Create Memorial Form (Modal) -->
+        <div id="create-memorial-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2><i class="fas fa-plus-circle"></i> Create a Memorial Page</h2>
+                <form id="memorial-form">
+                    <div class="form-group">
+                        <label for="memorial-type">Memorial Type *</label>
+                        <select id="memorial-type" name="memorial_type" required>
+                            <option value="">-- Select Type --</option>
+                            <option value="birthday">Birthday Memorial</option>
+                            <option value="rip">Global Tribute</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="full-name">Full Name *</label>
+                            <input type="text" id="full-name" name="full_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country *</label>
+                            <input type="text" id="country" name="country" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="birth-year">Birth Year</label>
+                            <input type="number" id="birth-year" name="birth_year" min="1900" max="2026">
+                        </div>
+                        <div class="form-group">
+                            <label for="passing-year">Year of Passing</label>
+                            <input type="number" id="passing-year" name="passing_year" min="1900" max="2026">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Memorial Message *</label>
+                        <textarea id="message" name="message" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="photo">Upload Photo (Optional)</label>
+                        <input type="file" id="photo" name="photo" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn-submit">Create Memorial</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>In loving memory. &copy; <span id="current-year"></span></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
